@@ -7,8 +7,9 @@ namespace Calendar
     /// (https://catholiccandle.org/2019/12/22/1476/). Independent of liturgical rank.
     ///  - Lent (Ash Wednesday to Holy Saturday): fast every day; abstinence on Ash Wednesday, Fridays and Saturdays.
     ///  - Every Friday: abstinence.
-    ///  - Ember days and the vigils of Christmas, Pentecost, the Assumption, All Saints and the
-    ///    Immaculate Conception: fast and abstinence (a vigil falling on Sunday is anticipated on Saturday).
+    ///  - Ember days and the vigils of Christmas, Pentecost, All Saints and the Immaculate Conception:
+    ///    fast and abstinence (a vigil falling on Sunday is anticipated on Saturday). In the U.S. the
+    ///    fast of the vigil of the Assumption is kept on the vigil of the Immaculate Conception instead.
     ///  - Never on a Sunday or a holy day of obligation.
     /// </summary>
     static class FastingRules

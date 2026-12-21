@@ -10,6 +10,20 @@ namespace Calendar
     /// </summary>
     class LiturgicalYear
     {
+        private const string Christmas = "Christmas";
+        private const string Ascension = "the Ascension";
+        public const string PeterAndPaul = "Sts. Peter & Paul";
+
+        /// <summary>Common octaves; privileged ones rank higher and are kept even on the greatest feasts.</summary>
+        private enum OctaveType
+        {
+            Common,
+            /// <summary>Christmas, the Ascension, the Sacred Heart.</summary>
+            PrivilegedThirdOrder,
+            /// <summary>The Epiphany, Corpus Christi.</summary>
+            PrivilegedSecondOrder
+        }
+
         public int Year { get; }
         public DateTime Easter { get; }
         public DateTime AshWednesday => Easter.AddDays(-46);
@@ -100,7 +114,7 @@ namespace Calendar
             // The Sunday within the Octave of Christmas is kept on Dec 29-31 if one is a Sunday, otherwise on Dec 30.
             bool sundayInDec29To31 = Enumerable.Range(29, 3).Any(day => new DateTime(Year, 12, day).DayOfWeek == DayOfWeek.Sunday);
             if (!sundayInDec29To31)
-                Add(new DateTime(Year, 12, 30), Celebration.Sunday("Sunday within the Octave of Christmas", PrecedenceLevel.MinorSunday));
+                Add(new DateTime(Year, 12, 30), Celebration.Sunday("Sunday within the Octave of Christmas", PrecedenceLevel.MinorSunday, octaveOf: Christmas));
         }
 
         private Celebration SundayCelebration(DateTime date)
@@ -110,7 +124,7 @@ namespace Calendar
                 int weeksBeforeEaster = (Easter - date).Days / 7;
                 switch (weeksBeforeEaster)
                 {
-                    case 1: return Celebration.Sunday("Palm Sunday", PrecedenceLevel.FirstClassDay);
+                    case 1: return Celebration.Sunday("Palm Sunday", PrecedenceLevel.FirstClassDay, Exclusion.LesserFeasts);
                     case 2: return Celebration.Sunday("Passion Sunday", PrecedenceLevel.FirstClassDay);
                     case 3: return Celebration.Sunday("4th Sunday of Lent", PrecedenceLevel.FirstClassDay);
                     case 4: return Celebration.Sunday("3rd Sunday of Lent", PrecedenceLevel.FirstClassDay);
@@ -142,7 +156,7 @@ namespace Calendar
                 switch (weeksAfterEaster)
                 {
                     case 1: return Celebration.Sunday("Low Sunday", PrecedenceLevel.FirstClassDay);
-                    case 6: return Celebration.Sunday("Sunday within Octave Ascension", PrecedenceLevel.MinorSunday);
+                    case 6: return Celebration.Sunday("Sunday within Octave Ascension", PrecedenceLevel.MinorSunday, octaveOf: Ascension);
                     case 7: return Celebration.Sunday("PENTECOST", PrecedenceLevel.EasterAndPentecost, Exclusion.All);
                     case 8: return Celebration.Sunday("Trinity Sunday", PrecedenceLevel.FirstClassDay);
                 }
@@ -161,7 +175,7 @@ namespace Calendar
 
             // Dec 25-31. On Dec 26-28 the feast is kept and this Sunday's Mass moves to Dec 30 (see AddSundays).
             if (date.Day >= 29)
-                return Celebration.Sunday("Sunday within the Octave of Christmas", PrecedenceLevel.MinorSunday);
+                return Celebration.Sunday("Sunday within the Octave of Christmas", PrecedenceLevel.MinorSunday, octaveOf: Christmas);
             return null;
         }
 
@@ -192,7 +206,8 @@ namespace Calendar
             // Paschaltide
             Add(Easter.AddDays(17), Celebration.Feast("St. Joseph Husband of the Blessed Virgin Mary, Confessor", Rank.DoubleFirstClass, Dignity.Joseph));
             const int withOctave = PrecedenceLevel.FirstClassWithPrivilegedOctave;
-            Add(Easter.AddDays(39), Celebration.Feast("ASCENSION DAY", Rank.DoubleFirstClass, Dignity.Lord, holyDayOfObligation: true, precedence: withOctave));
+            Add(Easter.AddDays(39), Celebration.Feast("ASCENSION DAY", Rank.DoubleFirstClass, Dignity.Lord, holyDayOfObligation: true,
+                precedence: withOctave, excludes: Exclusion.LesserFeasts));
             Add(Easter.AddDays(60), Celebration.Feast("Corpus Christi", Rank.DoubleFirstClass, Dignity.Lord, precedence: withOctave));
             Add(Easter.AddDays(68), Celebration.Feast("Sacred Heart of Jesus", Rank.DoubleFirstClass, Dignity.Lord, precedence: withOctave));
 
@@ -201,10 +216,10 @@ namespace Calendar
             while (christTheKing.DayOfWeek != DayOfWeek.Sunday) christTheKing = christTheKing.AddDays(-1);
             Add(christTheKing, Celebration.Feast("Christ The King", Rank.DoubleFirstClass, Dignity.Lord));
 
-            // All Souls: moved to Monday if Nov 2 is a Sunday
+            // All Souls: moved to Monday if Nov 2 is a Sunday. Its Mass has no commemoration, not even of the octave of All Saints.
             var allSouls = new DateTime(Year, 11, 2);
             if (allSouls.DayOfWeek == DayOfWeek.Sunday) allSouls = allSouls.AddDays(1);
-            Add(allSouls, Celebration.Feast("ALL SOULS", Rank.Double, precedence: PrecedenceLevel.AllSouls));
+            Add(allSouls, Celebration.Feast("ALL SOULS", Rank.Double, precedence: PrecedenceLevel.AllSouls, excludes: Exclusion.All));
 
             // Advent weekdays (Christmas Eve is a vigil)
             var christmasEve = new DateTime(Year, 12, 24);
@@ -220,18 +235,19 @@ namespace Calendar
             AddPrivilegedFirstOrderOctave(Easter, "Easter");
             AddPrivilegedFirstOrderOctave(Easter.AddDays(49), "Pentecost");
 
-            AddOctave(new DateTime(Year, 1, 6), "the Epiphany", PrecedenceLevel.PrivilegedOctaveSecondOrder, PrecedenceLevel.PrivilegedOctaveSecondOrder);
-            AddOctave(Easter.AddDays(60), "Corpus Christi", PrecedenceLevel.PrivilegedOctaveSecondOrder, PrecedenceLevel.PrivilegedOctaveSecondOrder);
+            AddOctave(new DateTime(Year, 1, 6), "the Epiphany", Dignity.Lord, OctaveType.PrivilegedSecondOrder);
+            AddOctave(Easter.AddDays(60), "Corpus Christi", Dignity.Lord, OctaveType.PrivilegedSecondOrder);
 
-            AddOctave(Easter.AddDays(17), "the Solemnity of St. Joseph");
-            AddOctave(Easter.AddDays(39), "the Ascension");
-            AddOctave(Easter.AddDays(68), "the Sacred Heart");
-            AddOctave(new DateTime(Year, 6, 24), "St. John the Baptist");
-            AddOctave(new DateTime(Year, 6, 29), "Sts. Peter & Paul");
-            AddOctave(new DateTime(Year, 8, 15), "the Assumption");
+            AddOctave(Easter.AddDays(39), Ascension, Dignity.Lord, OctaveType.PrivilegedThirdOrder);
+            AddOctave(Easter.AddDays(68), "the Sacred Heart", Dignity.Lord, OctaveType.PrivilegedThirdOrder);
+            AddOctave(new DateTime(Year, 12, 25), Christmas, Dignity.Lord, OctaveType.PrivilegedThirdOrder);
+
+            AddOctave(Easter.AddDays(17), "the Solemnity of St. Joseph", Dignity.Joseph);
+            AddOctave(new DateTime(Year, 6, 24), "St. John the Baptist", Dignity.JohnBaptist);
+            AddOctave(new DateTime(Year, 6, 29), PeterAndPaul, Dignity.Apostle);
+            AddOctave(new DateTime(Year, 8, 15), "the Assumption", Dignity.BlessedVirgin);
             AddOctave(new DateTime(Year, 11, 1), "All Saints");
-            AddOctave(new DateTime(Year, 12, 8), "the Immaculate Conception");
-            AddOctave(new DateTime(Year, 12, 25), "Christmas");
+            AddOctave(new DateTime(Year, 12, 8), "the Immaculate Conception", Dignity.BlessedVirgin);
         }
 
         /// <summary>Easter and Pentecost weeks: no feast is kept, and none is even commemorated until Wednesday.</summary>
@@ -240,21 +256,28 @@ namespace Calendar
             for (int i = 1; i <= 6; i++)
             {
                 var excludes = i <= 2 ? Exclusion.LesserFeasts : Exclusion.None;
-                Add(sunday.AddDays(i), Celebration.Octave("Within the Octave of " + name, PrecedenceLevel.FirstClassDay, excludes));
+                Add(sunday.AddDays(i), Celebration.Octave("Within the Octave of " + name, PrecedenceLevel.FirstClassDay, name, Dignity.Lord, excludes));
             }
         }
 
-        /// <summary>Days within the octave (skipping Sundays, which have their own Mass) and the octave day itself.</summary>
-        private void AddOctave(DateTime feast, string name,
-            int withinPrecedence = PrecedenceLevel.CommonOctave, int octaveDayPrecedence = PrecedenceLevel.GreaterDouble)
+        /// <summary>
+        /// The six days within the octave and the octave day. Each is the Mass of the day when nothing
+        /// outranks it, and is otherwise commemorated. A Sunday keeps its own Mass and commemorates the octave.
+        /// </summary>
+        private void AddOctave(DateTime feast, string name, Dignity dignity = Dignity.Other, OctaveType type = OctaveType.Common)
         {
+            bool secondOrder = type == OctaveType.PrivilegedSecondOrder;
+            int withinPrecedence = secondOrder ? PrecedenceLevel.PrivilegedOctaveSecondOrder : PrecedenceLevel.CommonOctave;
+            int octaveDayPrecedence = secondOrder ? PrecedenceLevel.PrivilegedOctaveSecondOrder : PrecedenceLevel.GreaterDouble;
+
             for (int i = 1; i <= 6; i++)
             {
                 var date = feast.AddDays(i);
-                if (date.DayOfWeek != DayOfWeek.Sunday)
-                    Add(date, Celebration.Octave("Within the Octave of " + name, withinPrecedence));
+                int precedence = date.DayOfWeek == DayOfWeek.Sunday ? Math.Min(withinPrecedence, PrecedenceLevel.CommonOctave) : withinPrecedence;
+                Add(date, Celebration.Octave("Within the Octave of " + name, precedence, name, dignity,
+                    isWithinCommonOctave: type == OctaveType.Common));
             }
-            Add(feast.AddDays(7), Celebration.Octave("Octave day of " + name, octaveDayPrecedence));
+            Add(feast.AddDays(7), Celebration.Octave("Octave day of " + name, octaveDayPrecedence, name, dignity));
         }
 
         private void AddVigils()
@@ -264,12 +287,12 @@ namespace Calendar
             AddVigil(new DateTime(Year, 1, 5), "Vigil of the Epiphany", PrecedenceLevel.VigilOfEpiphany, anticipate: false);
             AddVigil(stMatthias.AddDays(-1), "Vigil of St. Matthias");
             AddVigil(Easter.AddDays(38), "Vigil of the Ascension");
-            AddVigil(Easter.AddDays(48), "Vigil of Pentecost", PrecedenceLevel.FirstClassDay, fasting: true);
+            AddVigil(Easter.AddDays(48), "Vigil of Pentecost", PrecedenceLevel.FirstClassDay, fasting: true, excludes: Exclusion.LesserFeasts);
             AddVigil(new DateTime(Year, 6, 23), "Vigil of St. John the Baptist");
             AddVigil(new DateTime(Year, 6, 28), "Vigil of Sts. Peter & Paul");
             AddVigil(new DateTime(Year, 7, 24), "Vigil of St. James");
             AddVigil(new DateTime(Year, 8, 9), "Vigil of St. Lawrence");
-            AddVigil(new DateTime(Year, 8, 14), "Vigil of the Assumption", fasting: true);
+            AddVigil(new DateTime(Year, 8, 14), "Vigil of the Assumption"); // its fast is kept on the vigil of the Immaculate Conception (U.S.)
             AddVigil(new DateTime(Year, 8, 23), "Vigil of St. Bartholomew");
             AddVigil(new DateTime(Year, 9, 20), "Vigil of St. Matthew the Apostle");
             AddVigil(new DateTime(Year, 10, 27), "Vigil of Sts. Simon & Jude");
@@ -283,10 +306,10 @@ namespace Calendar
 
         /// <summary>A vigil falling on a Sunday is anticipated on Saturday, together with its fast.</summary>
         private void AddVigil(DateTime date, string title, int precedence = PrecedenceLevel.CommonVigil,
-            bool fasting = false, bool anticipate = true)
+            bool fasting = false, bool anticipate = true, Exclusion excludes = Exclusion.None)
         {
             if (anticipate && date.DayOfWeek == DayOfWeek.Sunday) date = date.AddDays(-1);
-            Add(date, Celebration.Vigil(title, precedence));
+            Add(date, Celebration.Vigil(title, precedence, excludes));
             if (fasting) fastingVigils.Add(date);
         }
 
@@ -318,7 +341,7 @@ namespace Calendar
                     kept.Add(principal);
                     foreach (var other in candidates.Skip(1))
                     {
-                        if (other.IsTransferable)
+                        if (other.IsTransferable && !CommemoratesImpededFeasts(principal))
                             transferred.Add(other);
                         else if (!Excludes(principal, other))
                             kept.Add(other);
@@ -329,14 +352,29 @@ namespace Calendar
             }
         }
 
+        /// <summary>
+        /// A day within the octave of the Epiphany or Corpus Christi commemorates an impeded feast
+        /// instead of transferring it (e.g. the Queenship of Mary on May 31).
+        /// </summary>
+        private static bool CommemoratesImpededFeasts(Celebration principal)
+            => principal.Kind == CelebrationKind.Octave && principal.Precedence == PrecedenceLevel.PrivilegedOctaveSecondOrder;
+
         private static bool Excludes(Celebration principal, Celebration other)
         {
             switch (principal.Excludes)
             {
                 case Exclusion.All: return true;
-                case Exclusion.LesserFeasts: return other.Kind == CelebrationKind.Feast;
-                default: return false;
+                case Exclusion.LesserFeasts:
+                    if (other.Kind == CelebrationKind.Feast) return true;
+                    break;
             }
+
+            if (other.Kind != CelebrationKind.Octave) return false;
+            // Already named by the Mass, e.g. "Sunday within the Octave of Christmas", or the
+            // Commemoration of St. Paul within the octave of Sts. Peter & Paul.
+            if (other.OctaveOf == principal.OctaveOf) return true;
+            // A Double of the I or II class omits a day within a common octave (its octave day is still commemorated).
+            return other.IsWithinCommonOctave && principal.Kind == CelebrationKind.Feast && principal.Rank >= Rank.DoubleSecondClass;
         }
 
         /// <summary>Highest precedence first, then highest dignity; otherwise keeps the original order.</summary>

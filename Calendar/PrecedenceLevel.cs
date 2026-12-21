@@ -5,10 +5,14 @@ namespace Calendar
     /// celebrations occur on one day, the highest number is the Mass of the day and the rest are
     /// commemorated, except:
     ///  - an impeded Double of the I or II class is transferred to the next day not occupied by a
-    ///    Double of the I or II class (or by anything that outranks one);
-    ///  - Easter, Pentecost and the Triduum admit nothing else, and Easter/Pentecost Monday and
-    ///    Tuesday admit no commemoration of a feast;
-    ///  - days within an octave are shown only when they are the Mass of the day.
+    ///    Double of the I or II class (or by anything that outranks one), except within the octaves
+    ///    of the Epiphany and Corpus Christi, where it is commemorated instead;
+    ///  - Easter, Pentecost, the Triduum and All Souls admit nothing else, and Easter/Pentecost
+    ///    Monday and Tuesday, Palm Sunday, the Ascension and the Vigil of Pentecost admit no
+    ///    commemoration of a feast;
+    ///  - an octave is commemorated on the days it does not win, except that a Double of the I or
+    ///    II class omits a day within a common octave, and a celebration that already names the
+    ///    octave (e.g. "Sunday within the Octave of Christmas") does not repeat it.
     /// Ties are broken by Dignity (feast of the Lord > Blessed Virgin > Angels > St. John the
     /// Baptist > St. Joseph > Apostles > others).
     /// </summary>

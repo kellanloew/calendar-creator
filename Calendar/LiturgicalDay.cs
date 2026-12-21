@@ -38,9 +38,9 @@ namespace Calendar
         }
 
         /// <summary>
-        /// Titles to print: the Mass of the day first, then commemorations. Octaves are printed
-        /// only when they are the Mass. When the Mass is of an unnamed feria (Lent, Advent, Ember
-        /// days), everything printed is a commemoration and is marked "Com.".
+        /// Titles to print: the Mass of the day first, then commemorations. When the Mass is of an
+        /// unnamed feria (Lent, Advent, Ember days), everything printed is a commemoration and is
+        /// marked "Com.".
         /// </summary>
         public IEnumerable<string> Titles
         {
@@ -53,7 +53,6 @@ namespace Calendar
                 foreach (var celebration in Celebrations)
                 {
                     if (!celebration.HasTitle) continue;
-                    if (celebration != principal && celebration.Kind == CelebrationKind.Octave) continue;
 
                     if (massIsOfFeria && !celebration.Title.StartsWith("Com.", StringComparison.Ordinal))
                         yield return "Com. " + celebration.Title;

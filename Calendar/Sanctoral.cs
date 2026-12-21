@@ -23,6 +23,7 @@ namespace Calendar
     /// A title may name further saints; those are commemorations within that feast.
     /// Moveable feasts, Sundays, vigils and octaves are in <see cref="LiturgicalYear"/>.
     /// In leap years, February feasts from the 24th onward move one day later.
+    /// Feasts marked "(U.S. only)" come from the proper calendar of the United States.
     /// </summary>
     static class Sanctoral
     {
@@ -57,10 +58,12 @@ namespace Calendar
 
             // February
             F(2, 1, "St. Ignatius", Double),
+            US(2, 1, "St. Brigid, Virgin", Commemoration),
             F(2, 2, "Purification of the Blessed Virgin Mary", DoubleSecondClass, BlessedVirgin),
             F(2, 3, "St. Blase", Simple),
             F(2, 4, "St. Andrew Corsini", Double),
             F(2, 5, "St. Agatha", Double),
+            US(2, 5, "St. Philip of Jesus, Martyr", Commemoration),
             F(2, 6, "St. Titus; St. Dorothea", Double),
             F(2, 7, "St. Romuald", Double),
             F(2, 8, "St. John of Matha", Double),
@@ -89,6 +92,7 @@ namespace Calendar
             F(3, 19, "St. Joseph, Confessor", DoubleFirstClass, Joseph),
             F(3, 21, "St. Benedict, Abbot", GreaterDouble),
             F(3, 22, "St. Isidore the Farmer, Confessor", Double), // a "pro aliquibus locis" feast, not in the general calendar
+            US(3, 22, "St. Catherine Flisca Adorna", Commemoration),
             F(3, 24, "St. Gabriel Archangel", GreaterDouble, Angel),
             F(3, 25, "Annunciation to the Blessed Virgin Mary", DoubleFirstClass, BlessedVirgin),
             F(3, 27, "St. John of Damascus, Confessor Doctor", Double),
@@ -107,8 +111,10 @@ namespace Calendar
             F(4, 23, "St. George, Martyr", Semidouble),
             F(4, 24, "St. Fidelis of Sigmaringen, Martyr", Double),
             F(4, 25, "St. Mark, Evangelist", DoubleSecondClass, Apostle),
+            US(4, 26, "Our Lady of Good Counsel", Double, BlessedVirgin),
             F(4, 26, "Sts. Cletus and Marcellinus, Popes Martyrs", Semidouble),
             F(4, 27, "St. Peter Canisius, Confessor Doctor", Double),
+            US(4, 27, "St. Thuribius of Mogrovejo, Bishop Confessor", Commemoration),
             F(4, 28, "St. Paul of the Cross, Confessor; St. Vitalis, Martyr", Double),
             F(4, 29, "St. Peter of Verona, Martyr", Double),
             F(4, 30, "St. Catherine of Siena, Virgin", Double),
@@ -132,9 +138,10 @@ namespace Calendar
             F(5, 16, "St. Ubaldus, Bishop Confessor", Semidouble),
             F(5, 17, "St. Paschal Baylon, Confessor", Double),
             F(5, 18, "St. Venantius, Martyr", Double),
-            F(5, 19, "St. Peter Celestine, Pope Confessor; St. Prudentia, Virgin", Double),
+            F(5, 19, "St. Peter Celestine, Pope Confessor; St. Pudentiana, Virgin", Double),
             F(5, 20, "St. Bernardinus of Siena, Confessor", Semidouble),
-            F(5, 25, "St. Gregory, Pope Confessor; St. Urbanus, Pope Martyr", Double),
+            US(5, 22, "St. Rita of Cassia", Commemoration),
+            F(5, 25, "St. Gregory, Pope Confessor; St. Urbanus, Pope Martyr; St. Madeleine-Sophie Barat, Virgin", Double),
             F(5, 26, "St. Philip Neri, Confessor; St. Eleutherius, Pope Martyr", Double),
             F(5, 27, "St. Bede, Confessor Doctor; St. John Pope Martyr", Double),
             F(5, 28, "St. Augustine, Bishop Confessor", Double),
@@ -148,6 +155,7 @@ namespace Calendar
             F(6, 4, "St. Francis Caracciolo, Confessor", Double),
             F(6, 5, "St. Boniface, Bishop Martyr", Double),
             F(6, 6, "St. Norbert, Bishop Confessor", Double),
+            US(6, 9, "St. Columba, Abbot", Double),
             F(6, 9, "Sts. Primus and Felicianus, Martyrs", Simple),
             F(6, 10, "St. Margaret, Queen Widow", Semidouble),
             F(6, 11, "St. Barnabas, Apostle", GreaterDouble, Apostle),
@@ -165,7 +173,7 @@ namespace Calendar
             F(6, 26, "Sts. John & Paul, Martyrs", Double),
             F(6, 28, "St. Irenaeus, Bishop Martyr", Double),
             F(6, 29, "Sts. Peter & Paul, Apostles", DoubleFirstClass, Apostle),
-            F(6, 30, "St. Paul Apostle; St. Peter, Apostle", GreaterDouble, Apostle),
+            F(6, 30, "St. Paul Apostle; St. Peter, Apostle", GreaterDouble, Apostle, octaveOf: LiturgicalYear.PeterAndPaul), // kept within that octave
 
             // July
             F(7, 1, "Most Precious Blood of Jesus", DoubleFirstClass, Lord),
@@ -190,12 +198,13 @@ namespace Calendar
             F(7, 22, "St. Mary Magdalen Penitent", Double),
             F(7, 23, "St. Apollinaris, Bishop Martyr; St. Liborius, Bishop Confessor", Double),
             F(7, 24, "St. Christina, Virgin Martyr", Commemoration),
+            US(7, 24, "St. Francis Solano, Confessor", Commemoration),
             F(7, 25, "St. James, Apostle", DoubleSecondClass, Apostle),
             F(7, 25, "St. Christopher, Martyr", Commemoration),
             F(7, 26, "St. Anne Mother of the Blessed Virgin Mary", DoubleSecondClass),
             F(7, 27, "St. Pantaleon, Martyr", Simple),
             F(7, 28, "Sts. Nazarius and Comp., Martyrs", Semidouble),
-            F(7, 29, "St. Martha, Virgin; Sts. Felix &c Comp., Martyrs", Semidouble),
+            F(7, 29, "St. Martha, Virgin; Sts. Felix & Comp., Martyrs", Semidouble),
             F(7, 30, "Sts. Abdon & Sennen, Martyrs", Simple),
             F(7, 31, "St. Ignatius, Confesor", GreaterDouble),
 
@@ -210,14 +219,17 @@ namespace Calendar
             F(8, 7, "St. Cajetan, Confessor; St. Donatus Bishop Martyr", Double),
             F(8, 8, "Sts. Cyriacus and Comp., Martyrs", Semidouble),
             F(8, 9, "St. John Vianney, Confessor; St. Romanus Martyr", Double),
+            US(8, 9, "St. Emigdius, Bishop Martyr", Commemoration),
             F(8, 10, "St. Lawrence, Martyr", DoubleSecondClass),
             F(8, 11, "Sts. Tiburtius, Martyr & Susanna, Virgin Martyr", Simple),
+            US(8, 11, "St. Philomena, Virgin Martyr", Commemoration),
             F(8, 12, "St. Clare, Virgin", Double),
             F(8, 13, "Sts. Hippolytus and Cassianus, Martyrs", Simple),
             F(8, 14, "St. Eusebius, Confessor", Commemoration),
             F(8, 15, "Assumption of the Blessed Virgin Mary", DoubleFirstClass, BlessedVirgin, holyDay: true),
             F(8, 16, "St. Joachim Father of the Blessed Virgin Mary, Confessor", DoubleSecondClass),
-            F(8, 17, "St. Hyacinth, Confessor", Double),
+            F(8, 17, "St. Hyacinth, Confessor; Octave day of St. Lawrence", Double),
+            US(8, 18, "St. Helena, Empress", Double),
             F(8, 18, "St. Agapitus, Martyr", Commemoration),
             F(8, 19, "St. John Eudes, Confessor", Double),
             F(8, 20, "St. Bernard, Confessor Doctor Abbot", Double),
@@ -257,6 +269,7 @@ namespace Calendar
             F(9, 22, "St. Thomas of Villanova, Bishop Confessor; Sts. Mauritius and comp., Martyrs", Double),
             F(9, 23, "St. Linus, Pope Martyr; St. Thecla, Virgin Martyr", Semidouble),
             F(9, 24, "Blessed Virgin Mary of Ransom", GreaterDouble, BlessedVirgin),
+            US(9, 26, "Sts. Isaac Jogues and Comp., Martyrs", DoubleSecondClass), // II class so that it is kept on a Sunday
             F(9, 26, "Sts. Cyprian Martyr & Justina Virgin Martyr", Simple),
             F(9, 27, "Sts. Cosmas and Damian, Martyrs", Semidouble),
             F(9, 28, "St. Wenceslaus, King Martyr", Semidouble),
@@ -293,6 +306,8 @@ namespace Calendar
             // November
             F(11, 1, "ALL SAINTS", DoubleFirstClass, holyDay: true),
             F(11, 4, "St. Charles Borromeo, Confessor; Sts. Vitalis and Agricola, Martyrs", Double),
+            US(11, 5, "Holy Relics", Double),
+            US(11, 6, "St. Leonard, Abbot", Double),
             F(11, 8, "Holy Four Crowned Martyrs", Commemoration),
             F(11, 9, "Dedication of the Basilica of Our Most Holy Redeemer", DoubleSecondClass),
             F(11, 9, "St. Theodorus, Martyr", Commemoration),
@@ -304,7 +319,7 @@ namespace Calendar
             F(11, 15, "St. Albert, Bishop Confessor Doctor", Double),
             F(11, 16, "St. Gertrude Virgin", Double),
             F(11, 17, "St. Gregory, Confessor", Semidouble),
-            F(11, 18, "Dedication of Sts. Peter & Paul", GreaterDouble),
+            F(11, 18, "Dedication of the Basilicas of Sts. Peter and Paul", GreaterDouble),
             F(11, 19, "St. Elisabeth, Widow; St. Pontianus, Martyr", Double),
             F(11, 20, "St. Felix of Valois, Confessor", Double),
             F(11, 21, "Presentation of the Blessed Virgin Mary", GreaterDouble, BlessedVirgin),
@@ -313,6 +328,7 @@ namespace Calendar
             F(11, 24, "St. John of the Cross, Confessor; St. Chrysogonus, Martyr", Double),
             F(11, 25, "St. Catherine, Virgin Martyr", Double),
             F(11, 26, "St. Silvester, Abbot; St. Peter of Alexandria, Martyr", Double),
+            US(11, 27, "St. Virgilius, Bishop Confessor", Commemoration),
             F(11, 29, "St. Saturninus, Martyr", Commemoration),
             F(11, 30, "St. Andrew the Apostle", DoubleSecondClass, Apostle),
 
@@ -326,9 +342,11 @@ namespace Calendar
             F(12, 8, "IMMACULATE CONCEPTION", DoubleFirstClass, BlessedVirgin, holyDay: true),
             F(12, 10, "St. Melchiades, Pope Martyr", Commemoration),
             F(12, 11, "St. Damasus, Pope", Semidouble),
+            US(12, 12, "Our Lady of Guadalupe", Double, BlessedVirgin),
             F(12, 13, "St. Lucia, Virgin Martyr", Double),
             F(12, 16, "St. Eusebius, Bishop Martyr", Semidouble),
             F(12, 21, "St. Thomas the Apostle, Martyr", DoubleSecondClass, Apostle),
+            F(12, 22, "St. Frances Xavier Cabrini, Virgin", Double),
             F(12, 25, "CHRISTMAS DAY; Com. St. Anastasia, Martyr", DoubleFirstClass, Lord, holyDay: true),
             F(12, 26, "St. Stephen, Martyr", DoubleSecondClass),
             F(12, 27, "St. John the Apostle", DoubleSecondClass, Apostle),
@@ -337,7 +355,15 @@ namespace Calendar
             F(12, 31, "St. Silvester, Pope Martyr", Double),
         };
 
-        private static FixedFeast F(int month, int day, string title, Rank rank, Dignity dignity = Other, bool holyDay = false)
-            => new FixedFeast(month, day, Celebration.Feast(title, rank, dignity, holyDay));
+        private static FixedFeast F(int month, int day, string title, Rank rank, Dignity dignity = Other,
+            bool holyDay = false, string octaveOf = "")
+            => new FixedFeast(month, day, Celebration.Feast(title, rank, dignity, holyDay, octaveOf: octaveOf));
+
+        /// <summary>
+        /// A feast kept only in the United States. Its rank places it among the day's other titles:
+        /// Commemoration prints it after them, a higher rank before the ones it outranks.
+        /// </summary>
+        private static FixedFeast US(int month, int day, string title, Rank rank, Dignity dignity = Other)
+            => F(month, day, title + " (U.S. only)", rank, dignity);
     }
 }
